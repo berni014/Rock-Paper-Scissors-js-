@@ -1,4 +1,10 @@
 
+const rockBtn= document.querySelector("#rock");
+const paperBtn= document.querySelector("#paper");
+const scissorsBtn= document.querySelector("#scissors");
+
+const resultsDiv = document.querySelector("#results");
+const scoreDiv = document.querySelector("#score");
 
 
 function getComputerChoice(){
@@ -16,73 +22,55 @@ function getComputerChoice(){
 }
 
 
-
-
-function getHumanChoice(){
-    let humanChoose= prompt("Choose Rock,Paper or Scissors");
-    if (humanChoose==="Rock"){
-        return "Rock"
-    }
-
-    else if (humanChoose==="Paper"){
-        return "Paper"
-    }
-    
-    else {
-        return "Scissors"
-    }
-}
-
-
-
-
-
-function playGame(){
     let humanScore=0
     let computerScore=0
    
 
-    function playRound(humanSelection, computerSelection){
+    function playRound(humanSelection){
         let humanChoiceClean = humanSelection.toUpperCase();
+        let computerSelection= getComputerChoice();
     
         if (humanChoiceClean==="ROCK" && computerSelection==="SCISSORS"){
-            alert("You won,Rock beats Scissors")
+            resultsDiv.textContent= "Ganaste, " + humanChoiceClean +"le gana a scissors"
              humanScore++;
         }
         else if(humanChoiceClean==="PAPER" && computerSelection==="ROCK"){
-            alert("You won,Paper beats Rock")
+            resultsDiv.textContent= "Ganaste, " + humanChoiceClean +"le gana a rock"
              humanScore++;
         }
         else if(humanChoiceClean==="SCISSORS"&& computerSelection==="PAPER"){
-            alert("You won, Scissors beats Paper")
+            resultsDiv.textContent= "Ganaste, " + humanChoiceClean +"le gana a paper"
              humanScore++;
         }
         else if(humanChoiceClean===computerSelection){
-            alert("It's a tie");
+            resultsDiv.textContent="Empate";
         }
     
         else{
-            alert("You lost")
             computerScore++
+            resultsDiv.textContent = "Perdiste... " + computerSelection + " vence a " + humanChoiceClean;
+    }
+        scoreDiv.textContent = `Jugador: ${humanScore} - PC: ${computerScore}`;
+
+        if (humanScore === 5) {
+            resultsDiv.textContent = "¡GANASTE EL JUEGO!";
+        } else if (computerScore === 5) {
+            resultsDiv.textContent = "PERDISTE EL JUEGO :(";
+        }
+
         }
         
-    }
-
-    for (let i = 0; i < 5; i++) {
-        let humanChoice= getHumanChoice();
-        let computerChoice=getComputerChoice();
-        playRound(humanChoice,computerChoice);
-        console.log(humanScore,computerScore)
+        rockBtn.addEventListener("click", () => {
+            playRound("ROCK");
+        });
         
-    }
-    if(humanScore===computerScore){
-        alert("It's a tie,play again to find a winner")
-    }
-    else if(humanScore>computerScore){
-        alert("You won")
-    }
-    else {
-        alert("You lost")
-    }
-}
-playGame();
+        paperBtn.addEventListener("click", () => {
+            playRound("PAPER");
+        });
+        
+        scissorsBtn.addEventListener("click", () => {
+            playRound("SCISSORS");
+        });
+  
+    
+
